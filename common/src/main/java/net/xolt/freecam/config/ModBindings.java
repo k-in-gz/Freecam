@@ -16,6 +16,11 @@ import static net.xolt.freecam.config.keys.FreecamKeyMappingBuilder.builder;
 import static org.lwjgl.glfw.GLFW.GLFW_KEY_F4;
 
 public enum ModBindings {
+    TOGGLE_FREECAM,
+    MOVE_UP,
+    MOVE_DOWN,
+    OPEN_CONFIG
+}
 
     KEY_TOGGLE(() -> builder("toggle")
             .action(Freecam::toggle)
