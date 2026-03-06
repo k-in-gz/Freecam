@@ -13,7 +13,7 @@ import java.util.stream.Stream;
 
 import static net.xolt.freecam.Freecam.MC;
 import static net.xolt.freecam.config.keys.FreecamKeyMappingBuilder.builder;
-import static org.lwjgl.glfw.GLFW.GLFW_KEY_F4;
+import static org.lwjgl.glfw.GLFW.*;
 
 public enum ModBindings {
 
@@ -22,14 +22,18 @@ public enum ModBindings {
             .holdAction(Freecam::activateTripodHandler)
             .defaultKey(GLFW_KEY_F4)
             .build()),
+
     KEY_PLAYER_CONTROL(() -> builder("playerControl")
             .action(Freecam::switchControls)
             .build()),
+
     KEY_TRIPOD_RESET(() -> builder("tripodReset")
             .holdAction(Freecam::resetTripodHandler)
             .build()),
+
     KEY_CONFIG_GUI(() -> builder("configGui")
             .action(() -> MC.setScreen(AutoConfigClient.getConfigScreen(ModConfig.class, MC.screen).get()))
+            .defaultKey(GLFW_KEY_G)
             .build());
 
     private final Supplier<FreecamKeyMapping> lazyMapping;
@@ -39,22 +43,14 @@ public enum ModBindings {
     }
 
     /**
-     * Lazily get the actual {@link FreecamKeyMapping} represented by this enum value.
-     * <p>
-     * Values are constructed if they haven't been already.
-     *
-     * @return the actual {@link FreecamKeyMapping}.
+     * Lazily get the actual FreecamKeyMapping represented by this enum value.
      */
     public FreecamKeyMapping get() {
         return lazyMapping.get();
     }
 
     /**
-     * Calls {@code action} using each {@link FreecamKeyMapping} owned by this enum.
-     * <p>
-     * Values are constructed if they haven't been already.
-     * <p>
-     * Static implementation of {@link Iterable#forEach(Consumer)}.
+     * Run an action for every keybinding.
      */
     public static void forEach(@NotNull Consumer<FreecamKeyMapping> action) {
         Objects.requireNonNull(action);
@@ -62,21 +58,21 @@ public enum ModBindings {
     }
 
     /**
-     * Static implementation of {@link Iterable#iterator()}.
+     * Iterator for keybindings.
      */
     public static @NotNull Iterator<FreecamKeyMapping> iterator() {
         return stream().iterator();
     }
 
     /**
-     * Static implementation of {@link Iterable#spliterator()}.
+     * Spliterator for keybindings.
      */
     public static @NotNull Spliterator<FreecamKeyMapping> spliterator() {
         return stream().spliterator();
     }
 
     /**
-     * Static implementation of {@link Collection#stream()}.
+     * Stream of all keybindings.
      */
     public static @NotNull Stream<FreecamKeyMapping> stream() {
         return Arrays.stream(values()).map(ModBindings::get);
